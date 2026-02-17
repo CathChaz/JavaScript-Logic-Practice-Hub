@@ -16,7 +16,7 @@ Each task is triggered using radio buttons and displays results inside a modal.
 
 ---
 
-## 🛠 Features Implemented
+## Features Implemented
 
 - Username Formatter
 - Greeting Message Generator

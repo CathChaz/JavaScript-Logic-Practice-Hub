@@ -670,6 +670,33 @@ const tasks = {
 
     return `Student Created → Name: ${student.name}, Age: ${student.age}, Grade: ${student.grade}`;
   },
+
+  discountCalculator: (input) => {
+    const parts = input.split(",");
+
+    if (parts.length !== 2) {
+      return "Enter values in this format: Price, DiscountPercentage";
+    }
+
+    const price = parseFloat(parts[0].trim());
+    const discount = parseFloat(parts[1].trim());
+
+    if (isNaN(price) || isNaN(discount)) {
+      return "Both price and discount must be numbers.";
+    } else if (price <= 0) {
+      return "Price must be greater than 0.";
+    } else if (discount < 0 || discount > 100) {
+      return "Discount must be between 0 and 100.";
+    } else {
+      const discountAmount = (price * discount) / 100;
+      const finalPrice = price - discountAmount;
+
+      return `Original Price: ${price}
+Discount: ${discount}%
+You Save: ${discountAmount}
+Final Price: ${finalPrice}`;
+    }
+  },
 };
 
 // Submit button
@@ -742,6 +769,8 @@ submitBtn.addEventListener("click", (e) => {
     result = tasks.eliChecker(userInput);
   } else if (selectedTask === "ageGrade") {
     result = tasks.ageGrade(userInput);
+  } else if (selectedTask === "discountCalculator") {
+    result = tasks.discountCalculator(userInput);
   }
 
   inputModal.style.display = "none";
